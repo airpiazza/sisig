@@ -12,8 +12,8 @@ export default function Items() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const allUsers: Item[] = await getItems();
-      setItemsList(allUsers);
+      const allItems: Item[] = await getItems();
+      setItemsList(allItems);
     };
 
     fetchData();
