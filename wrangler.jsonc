@@ -24,7 +24,7 @@
 
   // Environment variables
   "vars": {
-    "WEBAUTHN_APP_NAME": "sisig"
+    // Add your environment variables here
   },
 
   "d1_databases": [
@@ -40,14 +40,6 @@
       {
         "name": "SYNCED_STATE_SERVER",
         "class_name": "SyncedStateServer"
-      },
-      {
-        "name": "SESSION_DURABLE_OBJECT",
-        "class_name": "SessionDurableObject"
-      },
-      {
-        "name": "PASSKEY_DURABLE_OBJECT",
-        "class_name": "PasskeyDurableObject"
       }
     ]
   },
@@ -55,10 +47,6 @@
     {
       "tag": "v1",
       "new_sqlite_classes": ["SyncedStateServer"]
-    },
-    {
-      "tag": "v2",
-      "new_sqlite_classes": ["PasskeyDurableObject"]
     }
   ]
 }

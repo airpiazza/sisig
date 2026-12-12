@@ -1,4 +1,4 @@
-import { render, route, prefix, type RouteMiddleware } from "rwsdk/router";
+import { render, route, prefix } from "rwsdk/router";
 import { defineApp } from "rwsdk/worker";
 
 import { RealtimeDocument } from "@/app/documents/realtimeDocument";
@@ -16,41 +16,21 @@ import {
   syncedStateRoutes,
 } from "rwsdk/use-synced-state/worker";
 
-import { authRoutes } from "@/passkey/routes";
-import { setupPasskeyAuth } from "@/passkey/setup";
-import { Session } from "@/session/durableObject";
-
 export { SyncedStateServer };
-export { SessionDurableObject } from "@/session/durableObject";
-export { PasskeyDurableObject } from "@/passkey/durableObject";
 
-export type AppContext = {
-  session: Session | null;
-};
+export type AppContext = {};
 
 export interface Env {
   items: D1Database;
 }
 
-const requireAuth: RouteMiddleware = ({ ctx }) => {
-  if (!ctx.session?.userId) {
-    return new Response(null, {
-      status: 302,
-      headers: { Location: "/auth/login" },
-    });
-  }
-};
-
 export default defineApp([
   setCommonHeaders(),
-  setupPasskeyAuth(),
   ({ ctx }) => {
     // setup ctx here
     ctx;
   },
-  render(RealtimeDocument, [prefix("/auth", authRoutes())]),
   render(StaticDocument, [route("/design-system", DesignSystem)]),
-  requireAuth,
   route("/", () => new Response(null, { status: 302, headers: { Location: "/items" } })),
   render(RealtimeDocument, [route("/items", Items)]),
   render(StaticDocument, [
