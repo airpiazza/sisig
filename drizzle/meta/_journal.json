@@ -15,6 +15,13 @@
       "when": 1790379071873,
       "tag": "0001_lyrical_ken_ellis",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797121919453,
+      "tag": "0002_large_mentallo",
+      "breakpoints": true
     }
   ]
 }

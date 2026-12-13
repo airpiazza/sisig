@@ -16,6 +16,8 @@ import {
   syncedStateRoutes,
 } from "rwsdk/use-synced-state/worker";
 
+import { auth } from "./utils/auth";
+
 export { SyncedStateServer };
 
 export type AppContext = {};
@@ -31,6 +33,7 @@ export default defineApp([
     ctx;
   },
   render(StaticDocument, [route("/design-system", DesignSystem)]),
+  route("/api/auth/*", ({ request }) => auth.handler(request)),
   route("/", () => new Response(null, { status: 302, headers: { Location: "/items" } })),
   render(RealtimeDocument, [route("/items", Items)]),
   render(StaticDocument, [

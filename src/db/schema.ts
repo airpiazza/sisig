@@ -3,6 +3,8 @@
 import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
 import { sql } from 'drizzle-orm';
 
+export * from './auth-schema';
+
 export const items = sqliteTable('items', {
   id: integer('id', { mode: 'number' }).primaryKey({ autoIncrement: true }),
   name: text('name').notNull(),
