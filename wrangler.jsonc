@@ -17,6 +17,7 @@
       "d1_databases": [
         {
           "binding": "sisig",
+          "database_id": "48ff0f35-5534-4dcf-8f84-3509ea7354f1",
           "database_name": "sisig-staging",
           "migrations_dir": "drizzle"
         }
