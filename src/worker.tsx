@@ -9,6 +9,7 @@ import DesignSystem from "./app/pages/designSystem";
 import Edit from "./app/pages/edit";
 import { addItem, editItem, deleteItem } from "./app/server/functions";
 import Items from "./app/pages/items";
+import Login from "./app/pages/login";
 
 import { env } from "cloudflare:workers";
 import {
@@ -20,20 +21,28 @@ import { auth } from "./utils/auth";
 
 export { SyncedStateServer };
 
-export type AppContext = {};
-
-export interface Env {
-  items: D1Database;
-}
+export type AppContext = { 
+  session?: typeof auth.$Infer.Session | null
+};
 
 export default defineApp([
   setCommonHeaders(),
-  ({ ctx }) => {
-    // setup ctx here
-    ctx;
+  async function sessionMiddleware({ request, ctx }) {
+    ctx.session = await auth.api.getSession({
+      headers: request.headers
+    });
+  },
+  render(RealtimeDocument, [route("/auth/login", Login)]),
+  route("/api/auth/*", ({ request }) => auth.handler(request)),
+  async function requireUser({ ctx }) {
+    if (!ctx.session?.session.userId) {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: "/auth/login" },
+      });
+    }
   },
   render(StaticDocument, [route("/design-system", DesignSystem)]),
-  route("/api/auth/*", ({ request }) => auth.handler(request)),
   route("/", () => new Response(null, { status: 302, headers: { Location: "/items" } })),
   render(RealtimeDocument, [route("/items", Items)]),
   render(StaticDocument, [

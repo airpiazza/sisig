@@ -3,7 +3,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
 
   // Name of your worker
-  "name": "__change_me__",
+  "name": "sisig",
 
   // Entry point for your worker
   "main": "src/worker.tsx",
@@ -11,6 +11,26 @@
   // Compatibility settings
   "compatibility_date": "2025-08-21",
   "compatibility_flags": ["nodejs_compat"],
+
+  "env": {
+    "staging": {
+      "d1_databases": [
+        {
+          "binding": "sisig",
+          "database_name": "sisig-staging",
+          "migrations_dir": "drizzle"
+        }
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "SYNCED_STATE_SERVER",
+            "class_name": "SyncedStateServer"
+          }
+        ]
+      }
+    }
+  },
 
   // Assets configuration
   "assets": {
@@ -22,15 +42,11 @@
     "enabled": true
   },
 
-  // Environment variables
-  "vars": {
-    // Add your environment variables here
-  },
 
   "d1_databases": [
     {
-      "binding": "items",
-      "database_name": "items",
+      "binding": "sisig",
+      "database_name": "sisig",
       "database_id": "73bdf696-6433-4128-a3b1-1d589b1a323a",
       "migrations_dir": "drizzle"
     }
