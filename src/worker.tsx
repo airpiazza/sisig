@@ -65,7 +65,7 @@ export default defineApp([
       }),
     ]),
   ]),
-  route("items/:id/delete", {
+  route("/items/:id/delete", {
     post: async ({ params }) => {
       await deleteItem(params.id);
       return new Response(null, { status: 302, headers: { Location: "/items" } });
