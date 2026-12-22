@@ -4,6 +4,7 @@ import { Item } from "@/db/schema";
 import { useCallback, useEffect } from "react";
 import { getItems, editItemGathered } from "../server/functions";
 import ItemRow from "../components/itemRow";
+import { authClient }  from "../auth/authClient";
 
 import { useSyncedState } from "rwsdk/use-synced-state/client";
 
@@ -31,10 +32,15 @@ export default function Items() {
     });
   }, [setItemsList]);
 
+  const signOut = async () => {
+    await authClient.signOut();
+  }
+
   return <>
     <a href="/items/add">Add Item</a>
     {itemsList.map((item) => (
       <ItemRow key={item.id} item={item} onGatheredChange={handleGatheredChange} />
     ))}
+    <button onClick={signOut}>Log out</button>
       </>;
 };
