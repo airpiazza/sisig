@@ -27,24 +27,24 @@
     "migrate:prod": "wrangler d1 migrations apply sisig --remote"
   },
   "dependencies": {
-    "better-auth": "^1.7.30",
-    "capnweb": "^0.10.0",
+    "better-auth": "^1.7.31",
+    "capnweb": "~0.10.0",
     "drizzle-orm": "^0.45.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-server-dom-webpack": "19.3.1",
-    "rwsdk": "1.7.5"
+    "rwsdk": "1.7.8"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.72.2",
-    "@cloudflare/workers-types": "5.20261210.1",
+    "@cloudflare/vite-plugin": "^1.72.3",
+    "@cloudflare/workers-types": "5.20261217.1",
     "@types/node": "~26.6.12",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "better-sqlite3": "^13.0.3",
+    "better-sqlite3": "^13.2.0",
     "drizzle-kit": "^0.31.11",
-    "typescript": "7.0.2",
-    "vite": "~8.4.2",
-    "wrangler": "4.173.1"
+    "typescript": "7.1.2",
+    "vite": "~8.4.5",
+    "wrangler": "4.176.2"
   }
 }
