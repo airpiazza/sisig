@@ -7,6 +7,7 @@ import ItemRow from "../components/itemRow";
 import { authClient }  from "../auth/authClient";
 
 import { useSyncedState } from "rwsdk/use-synced-state/client";
+import { navigate } from "rwsdk/client";
 
 export default function Items() {
   const [itemsList, setItemsList] = useSyncedState<Item[]>([], "itemsList");
@@ -33,7 +34,13 @@ export default function Items() {
   }, [setItemsList]);
 
   const signOut = async () => {
-    await authClient.signOut();
+    await authClient.signOut({
+      fetchOptions: {
+        onSuccess: () => {
+          navigate("/auth/login");
+        },
+      },
+    });
   }
 
   return <>
