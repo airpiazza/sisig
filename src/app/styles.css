@@ -5,6 +5,11 @@
     src: url(./assets/FirstTry-Regular.ttf);
 }
 
+@theme {
+  --font-handwritten: 'First Try';
+  --default-font-family: var(--font-handwritten)
+}
+
 .auth-row {
     margin-inline-start: auto;
     margin-inline-end: auto;
@@ -17,7 +22,6 @@
     padding: 2rem;
     border-style: none;
     display: block;
-    font-family: 'First Try';
     font-size: 2rem;
 }
 
