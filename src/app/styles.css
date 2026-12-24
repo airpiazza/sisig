@@ -5,7 +5,13 @@
     src: url(./assets/FirstTry-Regular.ttf);
 }
 
-.button {
+.auth-row {
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+    max-width: fit-content;
+}
+
+.auth-row__button {
     background-image: url(./assets/button-outline.svg);
     background-size: 100% 100%;
     padding: 2rem;
@@ -13,4 +19,8 @@
     display: block;
     font-family: 'First Try';
     font-size: 2rem;
+}
+
+.logo {
+    padding: 5%;
 }
