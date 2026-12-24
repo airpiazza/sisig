@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: 'First Try';
+    src: url(./assets/FirstTry-Regular.ttf);
+}
+
+.button {
+    background-image: url(./assets/button-outline.svg);
+    background-size: 100% 100%;
+    padding: 5%;
+    background-color: transparent;
+    border-style: none;
+    display: block;
+    width: max-content;
+    font-family: 'First Try';
+}

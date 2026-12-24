@@ -12,6 +12,6 @@ export default function Login() {
     }
 
     return (
-        <button onClick={signIn}>Log in with GitHub</button>
+        <button className="button" onClick={signIn}>Log in with GitHub</button>
     )
 }

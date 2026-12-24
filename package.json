@@ -27,13 +27,15 @@
     "migrate:prod": "wrangler d1 migrations apply sisig --remote"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "better-auth": "^1.7.31",
     "capnweb": "~0.10.0",
     "drizzle-orm": "^0.45.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-server-dom-webpack": "19.3.1",
-    "rwsdk": "1.7.8"
+    "rwsdk": "1.7.8",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.3",
