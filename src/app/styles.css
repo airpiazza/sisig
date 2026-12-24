@@ -8,10 +8,9 @@
 .button {
     background-image: url(./assets/button-outline.svg);
     background-size: 100% 100%;
-    padding: 5%;
-    background-color: transparent;
+    padding: 2rem;
     border-style: none;
     display: block;
-    width: max-content;
     font-family: 'First Try';
+    font-size: 2rem;
 }
